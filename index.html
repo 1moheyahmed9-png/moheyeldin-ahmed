@@ -22,10 +22,14 @@
   .facts dd a:hover { text-decoration:underline; }
   .btn { display:inline-flex; align-items:center; gap:8px; margin-top:18px; padding:10px 18px; border:1px solid var(--ink); border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; }
   .btn:hover { background:var(--ink); color:#fff; }
-  .gallery { display:flex; flex-wrap:wrap; gap:14px; }
-  .gallery button { border:1px solid var(--line); border-radius:6px; background:#fff; padding:0; cursor:pointer; overflow:hidden; }
-  .gallery img { display:block; height:150px; width:auto; }
-  .gallery button:focus, .gallery button:hover { outline:2px solid var(--ink); outline-offset:1px; }
+  .grid { display:grid; gap:14px; }
+  .grid.certs { grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); }
+  .grid.cards { grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+  .tile { border:1px solid var(--line); border-radius:6px; background:#fff; padding:8px; cursor:pointer; display:flex; }
+  .certs .tile { aspect-ratio:4/3; }
+  .cards .tile { aspect-ratio:3/4; }
+  .tile img { width:100%; height:100%; object-fit:contain; }
+  .tile:focus, .tile:hover { outline:2px solid var(--ink); outline-offset:1px; }
   .closing { margin-top:44px; color:var(--muted); font-size:.95rem; }
   /* lightbox */
   .lb { position:fixed; inset:0; background:rgba(60,55,50,.88); display:none; align-items:center; justify-content:center; z-index:50; flex-direction:column; }
@@ -35,7 +39,7 @@
   .lb .nav { position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:#fff; font-size:2.6rem; cursor:pointer; padding:16px; line-height:1; }
   .lb .prev { left:6px; } .lb .next { right:6px; }
   .lb .close { position:absolute; top:14px; right:20px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; line-height:1; }
-  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .gallery img{height:120px;} .photo{width:96px;height:120px;} }
+  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .grid.certs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));} .grid.cards{grid-template-columns:repeat(auto-fill,minmax(110px,1fr));} .photo{width:96px;height:120px;} }
 </style>
 </head>
 <body>
@@ -58,7 +62,10 @@
   <a class="btn" href="https://wa.me/201093394103" target="_blank" rel="noopener">Chat on WhatsApp &#8599;</a>
 
   <h2>Certificates</h2>
-  <div class="gallery" id="gallery"></div>
+  <div class="grid certs" id="certGrid"></div>
+
+  <h2>ID Cards</h2>
+  <div class="grid cards" id="cardGrid"></div>
 
   <p class="closing">Certificate scans gathered 29 Nov 2026. References and supporting documents available on request.</p>
 </div>
@@ -72,7 +79,9 @@
 </div>
 
 <script>
-const ITEMS = [
+const CERTS = [
+  {src:'cert_06.jpg', alt:'30-Hour Construction Industry Safety and Health, EHS-Academy, 2022, trainer Wagdi Seffain'},
+  {src:'cert_13.jpg', alt:'30-Hour General Industry Safety and Health, EHS-Academy, 2022, trainer Wagdi Seffain'},
   {src:'cert_02.jpg', alt:'Bachelor of Arts graduation certificate, Alexandria University'},
   {src:'cert_01.jpg', alt:'196-Hour Certified Safety and Health Professional and Risk Management Program, OSH Middle East'},
   {src:'cert_17.jpg', alt:'40-Hour Integrated Safety Management Systems, OSH Middle East'},
@@ -81,8 +90,6 @@ const ITEMS = [
   {src:'cert_20.jpg', alt:'30-Hour OSHA General Industry Safety and Health (29 CFR 1910), OSH Middle East'},
   {src:'cert_09.jpg', alt:'30-Hour OSHA Construction Safety and Health, Arab Association for Health and Safety Experts'},
   {src:'cert_11.jpg', alt:'30-Hour OSHA General Industry Safety and Health, Arab Association for Health and Safety Experts'},
-  {src:'cert_06.jpg', alt:'30-Hour Construction Industry Safety and Health, EHS-Academy, 2022'},
-  {src:'cert_13.jpg', alt:'30-Hour General Industry Safety and Health, EHS-Academy, 2022'},
   {src:'cert_04.jpg', alt:'Construction Safety and Health certificate, OSHAcademy'},
   {src:'cert_12.jpg', alt:'General Industry Safety and Health, OSHAcademy'},
   {src:'cert_08.jpg', alt:'16-Hour Confined Space Program, Arab Association for Health and Safety Experts'},
@@ -97,6 +104,8 @@ const ITEMS = [
   {src:'cert_25.jpg', alt:'16-Hour Qualified Person in Lifting and Rigging Operations, Arab Association for Health and Safety Experts'},
   {src:'cert_07.jpg', alt:'16-Hour Disaster Site Work, Arab Association for Health and Safety Experts'},
   {src:'cert_16.jpg', alt:'16-Hour Disaster Site Work, OSH Middle East'},
+];
+const CARDS = [
   {src:'card_01.jpg', alt:'30-Hour OSHA Construction Safety and Health card, OSH Middle East'},
   {src:'card_03.jpg', alt:'30-Hour OSHA Construction Safety and Health card (yellow), OSH Middle East'},
   {src:'card_08.jpg', alt:'30-Hour Construction Safety and Health card, OSHAcademy'},
@@ -107,17 +116,21 @@ const ITEMS = [
   {src:'card_07.jpg', alt:'Qualified Person in Lifting and Rigging card, OSH Middle East'},
   {src:'card_02.jpg', alt:'16-Hour Disaster Site Work card, OSH Middle East'}
 ];
-const gallery = document.getElementById('gallery');
-ITEMS.forEach((it, i) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.setAttribute('aria-label', it.alt + ', full screen');
-  const img = document.createElement('img');
-  img.src = it.src; img.alt = it.alt; img.loading = 'lazy';
-  b.appendChild(img);
-  b.addEventListener('click', () => open(i));
-  gallery.appendChild(b);
-});
+const ITEMS = CERTS.concat(CARDS);
+function render(el, list, offset) {
+  list.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile';
+    b.setAttribute('aria-label', it.alt + ', full screen');
+    const img = document.createElement('img');
+    img.src = it.src; img.alt = it.alt; img.loading = 'lazy';
+    b.appendChild(img);
+    b.addEventListener('click', () => open(offset + i));
+    el.appendChild(b);
+  });
+}
+render(document.getElementById('certGrid'), CERTS, 0);
+render(document.getElementById('cardGrid'), CARDS, CERTS.length);
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
 let cur = 0;
 function open(i){ cur = i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
