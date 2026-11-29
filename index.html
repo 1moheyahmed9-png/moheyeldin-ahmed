@@ -10,6 +10,8 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   body { background:var(--bg); color:var(--ink); font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
   .wrap { max-width:980px; margin:0 auto; padding:48px 20px 64px; background:var(--card); min-height:100vh; box-shadow:0 0 0 1px var(--line); }
+  .head { display:flex; gap:22px; align-items:flex-start; }
+  .photo { width:120px; height:150px; flex-shrink:0; border:2px dashed #c8c2b8; border-radius:8px; background:#faf9f6; color:#a09a90; display:flex; align-items:center; justify-content:center; font-size:.85rem; }
   h1 { font-family:Georgia,'Times New Roman',serif; font-weight:600; font-size:2.1rem; letter-spacing:.2px; }
   .role { color:var(--muted); margin-top:6px; font-size:1.02rem; }
   .intro { margin:26px 0 8px; max-width:640px; }
@@ -33,13 +35,18 @@
   .lb .nav { position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:#fff; font-size:2.6rem; cursor:pointer; padding:16px; line-height:1; }
   .lb .prev { left:6px; } .lb .next { right:6px; }
   .lb .close { position:absolute; top:14px; right:20px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; line-height:1; }
-  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .gallery img{height:120px;} }
+  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .gallery img{height:120px;} .photo{width:96px;height:120px;} }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="head">
+    <div class="photo">Photo</div>
+    <div>
   <h1>Moheyeldin Ahmed Moheyeldin</h1>
   <div class="role">HSE Supervisor, Alexandria, Egypt</div>
+    </div>
+  </div>
   <p class="intro">Health, safety and environment supervisor for oil &amp; gas, marine and construction projects across Egypt. Tap any certificate below to view it full size.</p>
 
   <h2>Contact</h2>
@@ -66,39 +73,39 @@
 
 <script>
 const ITEMS = [
-  {src:'cert_01.jpg', alt:'196-Hour Certified Safety and Health Professional and Risk Management Program, OSH Middle East'},
   {src:'cert_02.jpg', alt:'Bachelor of Arts graduation certificate, Alexandria University'},
-  {src:'card_01.jpg', alt:'30-Hour OSHA Construction Safety and Health card, OSH Middle East'},
-  {src:'card_02.jpg', alt:'16-Hour Disaster Site Work card, OSH Middle East'},
-  {src:'card_03.jpg', alt:'30-Hour OSHA Construction Safety and Health card (yellow), OSH Middle East'},
-  {src:'card_04.jpg', alt:'Risk Assessor card, OSH Middle East'},
-  {src:'card_05.jpg', alt:'Scaffolding Supervisor card, OSH Middle East'},
-  {src:'card_06.jpg', alt:'Fire Protection Specialist card, OSH Middle East'},
-  {src:'card_07.jpg', alt:'Qualified Person in Lifting and Rigging card, OSH Middle East'},
-  {src:'card_08.jpg', alt:'30-Hour Construction Safety and Health card, OSHAcademy'},
-  {src:'card_09.jpg', alt:'30-Hour General Industry Safety and Health card, OSHAcademy'},
-  {src:'cert_04.jpg', alt:'Construction Safety and Health certificate, OSHAcademy'},
-  {src:'cert_05.jpg', alt:'30-Hour OSHA Construction Industry Safety and Health (29 CFR 1926), OSH Middle East'},
-  {src:'cert_06.jpg', alt:'30-Hour Construction Industry Safety and Health, EHS-Academy, 2022'},
-  {src:'cert_07.jpg', alt:'16-Hour Disaster Site Work, Arab Association for Health and Safety Experts'},
-  {src:'cert_08.jpg', alt:'16-Hour Confined Space Program, Arab Association for Health and Safety Experts'},
-  {src:'cert_09.jpg', alt:'30-Hour OSHA Construction Safety and Health, Arab Association for Health and Safety Experts'},
-  {src:'cert_10.jpg', alt:'16-Hour Risk Assessor, Arab Association for Health and Safety Experts'},
-  {src:'cert_11.jpg', alt:'30-Hour OSHA General Industry Safety and Health, Arab Association for Health and Safety Experts'},
-  {src:'cert_12.jpg', alt:'General Industry Safety and Health, OSHAcademy'},
-  {src:'cert_13.jpg', alt:'30-Hour General Industry Safety and Health, EHS-Academy, 2022'},
-  {src:'cert_14.jpg', alt:'16-Hour Confined Space Program, OSH Middle East'},
-  {src:'cert_15.jpg', alt:'16-Hour Risk Assessor, OSH Middle East'},
-  {src:'cert_16.jpg', alt:'16-Hour Disaster Site Work, OSH Middle East'},
+  {src:'cert_01.jpg', alt:'196-Hour Certified Safety and Health Professional and Risk Management Program, OSH Middle East'},
   {src:'cert_17.jpg', alt:'40-Hour Integrated Safety Management Systems, OSH Middle East'},
-  {src:'cert_18.jpg', alt:'16-Hour Qualified Person in Lifting and Rigging Operations, OSH Middle East'},
-  {src:'cert_19.jpg', alt:'16-Hour Certified Fire Protection Specialist, OSH Middle East'},
+  {src:'cert_23.jpg', alt:'40-Hour Integrated Safety Management Systems, Arab Association for Health and Safety Experts'},
+  {src:'cert_05.jpg', alt:'30-Hour OSHA Construction Industry Safety and Health (29 CFR 1926), OSH Middle East'},
   {src:'cert_20.jpg', alt:'30-Hour OSHA General Industry Safety and Health (29 CFR 1910), OSH Middle East'},
+  {src:'cert_09.jpg', alt:'30-Hour OSHA Construction Safety and Health, Arab Association for Health and Safety Experts'},
+  {src:'cert_11.jpg', alt:'30-Hour OSHA General Industry Safety and Health, Arab Association for Health and Safety Experts'},
+  {src:'cert_06.jpg', alt:'30-Hour Construction Industry Safety and Health, EHS-Academy, 2022'},
+  {src:'cert_13.jpg', alt:'30-Hour General Industry Safety and Health, EHS-Academy, 2022'},
+  {src:'cert_04.jpg', alt:'Construction Safety and Health certificate, OSHAcademy'},
+  {src:'cert_12.jpg', alt:'General Industry Safety and Health, OSHAcademy'},
+  {src:'cert_08.jpg', alt:'16-Hour Confined Space Program, Arab Association for Health and Safety Experts'},
+  {src:'cert_14.jpg', alt:'16-Hour Confined Space Program, OSH Middle East'},
+  {src:'cert_19.jpg', alt:'16-Hour Certified Fire Protection Specialist, OSH Middle East'},
+  {src:'cert_24.jpg', alt:'16-Hour Certified Fire Protection Specialist, Arab Association for Health and Safety Experts'},
   {src:'cert_21.jpg', alt:'16-Hour Scaffolding Supervisor, OSH Middle East'},
   {src:'cert_22.jpg', alt:'16-Hour Scaffolding Supervisor, Arab Association for Health and Safety Experts'},
-  {src:'cert_23.jpg', alt:'40-Hour Integrated Safety Management Systems, Arab Association for Health and Safety Experts'},
-  {src:'cert_24.jpg', alt:'16-Hour Certified Fire Protection Specialist, Arab Association for Health and Safety Experts'},
-  {src:'cert_25.jpg', alt:'16-Hour Qualified Person in Lifting and Rigging Operations, Arab Association for Health and Safety Experts'}
+  {src:'cert_10.jpg', alt:'16-Hour Risk Assessor, Arab Association for Health and Safety Experts'},
+  {src:'cert_15.jpg', alt:'16-Hour Risk Assessor, OSH Middle East'},
+  {src:'cert_18.jpg', alt:'16-Hour Qualified Person in Lifting and Rigging Operations, OSH Middle East'},
+  {src:'cert_25.jpg', alt:'16-Hour Qualified Person in Lifting and Rigging Operations, Arab Association for Health and Safety Experts'},
+  {src:'cert_07.jpg', alt:'16-Hour Disaster Site Work, Arab Association for Health and Safety Experts'},
+  {src:'cert_16.jpg', alt:'16-Hour Disaster Site Work, OSH Middle East'},
+  {src:'card_01.jpg', alt:'30-Hour OSHA Construction Safety and Health card, OSH Middle East'},
+  {src:'card_03.jpg', alt:'30-Hour OSHA Construction Safety and Health card (yellow), OSH Middle East'},
+  {src:'card_08.jpg', alt:'30-Hour Construction Safety and Health card, OSHAcademy'},
+  {src:'card_09.jpg', alt:'30-Hour General Industry Safety and Health card, OSHAcademy'},
+  {src:'card_05.jpg', alt:'Scaffolding Supervisor card, OSH Middle East'},
+  {src:'card_06.jpg', alt:'Fire Protection Specialist card, OSH Middle East'},
+  {src:'card_04.jpg', alt:'Risk Assessor card, OSH Middle East'},
+  {src:'card_07.jpg', alt:'Qualified Person in Lifting and Rigging card, OSH Middle East'},
+  {src:'card_02.jpg', alt:'16-Hour Disaster Site Work card, OSH Middle East'}
 ];
 const gallery = document.getElementById('gallery');
 ITEMS.forEach((it, i) => {
