@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moheyeldin Ahmed Moheyeldin - HSE Supervisor</title>
+<meta name="description" content="Health, safety and environment supervisor for oil & gas, marine and construction projects across Egypt. Certificates and contact.">
+<style>
+  :root { --ink:#1a1a1a; --muted:#666; --line:#e4e0da; --bg:#f7f5f2; --card:#fff; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
+  .wrap { max-width:980px; margin:0 auto; padding:48px 20px 64px; background:var(--card); min-height:100vh; box-shadow:0 0 0 1px var(--line); }
+  h1 { font-family:Georgia,'Times New Roman',serif; font-weight:600; font-size:2.1rem; letter-spacing:.2px; }
+  .role { color:var(--muted); margin-top:6px; font-size:1.02rem; }
+  .intro { margin:26px 0 8px; max-width:640px; }
+  h2 { font-family:Georgia,'Times New Roman',serif; font-size:1.35rem; font-weight:600; margin:38px 0 14px; }
+  .facts { display:grid; grid-template-columns:150px 1fr; row-gap:10px; max-width:560px; }
+  .facts dt { color:var(--muted); }
+  .facts dd a { color:var(--ink); text-decoration:none; }
+  .facts dd a:hover { text-decoration:underline; }
+  .btn { display:inline-flex; align-items:center; gap:8px; margin-top:18px; padding:10px 18px; border:1px solid var(--ink); border-radius:8px; color:var(--ink); text-decoration:none; font-weight:600; font-size:.95rem; }
+  .btn:hover { background:var(--ink); color:#fff; }
+  .gallery { display:flex; flex-wrap:wrap; gap:14px; }
+  .gallery button { border:1px solid var(--line); border-radius:6px; background:#fff; padding:0; cursor:pointer; overflow:hidden; }
+  .gallery img { display:block; height:150px; width:auto; }
+  .gallery button:focus, .gallery button:hover { outline:2px solid var(--ink); outline-offset:1px; }
+  .closing { margin-top:44px; color:var(--muted); font-size:.95rem; }
+  /* lightbox */
+  .lb { position:fixed; inset:0; background:rgba(60,55,50,.88); display:none; align-items:center; justify-content:center; z-index:50; flex-direction:column; }
+  .lb.open { display:flex; }
+  .lb img { max-width:92vw; max-height:82vh; box-shadow:0 8px 40px rgba(0,0,0,.5); background:#fff; }
+  .lb .count { color:#eee; margin-top:14px; font-size:.95rem; }
+  .lb .nav { position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:#fff; font-size:2.6rem; cursor:pointer; padding:16px; line-height:1; }
+  .lb .prev { left:6px; } .lb .next { right:6px; }
+  .lb .close { position:absolute; top:14px; right:20px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; line-height:1; }
+  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .gallery img{height:120px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Moheyeldin Ahmed Moheyeldin</h1>
+  <div class="role">HSE Supervisor, Alexandria, Egypt</div>
+  <p class="intro">Health, safety and environment supervisor for oil &amp; gas, marine and construction projects across Egypt. Tap any certificate below to view it full size.</p>
+
+  <h2>Contact</h2>
+  <dl class="facts">
+    <dt>Phone</dt><dd><a href="tel:+201093394103">+20 109 339 4103</a></dd>
+    <dt>Email</dt><dd><a href="mailto:1moheyahmed9@gmail.com">1moheyahmed9@gmail.com</a></dd>
+    <dt>Location</dt><dd>Alexandria, Egypt</dd>
+  </dl>
+  <a class="btn" href="https://wa.me/201093394103" target="_blank" rel="noopener">Chat on WhatsApp &#8599;</a>
+
+  <h2>Certificates</h2>
+  <div class="gallery" id="gallery"></div>
+
+  <p class="closing">Certificate scans gathered 29 Nov 2026. References and supporting documents available on request.</p>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-label="Certificate viewer">
+  <button class="close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="nav prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+  <img id="lbImg" alt="">
+  <button class="nav next" id="lbNext" aria-label="Next">&#8250;</button>
+  <div class="count" id="lbCount"></div>
+</div>
+
+<script>
+const ITEMS = [
+  {src:'cert_01.jpg', alt:'196-Hour Certified Safety and Health Professional and Risk Management Program, OSH Middle East'},
+  {src:'cert_02.jpg', alt:'Bachelor of Arts graduation certificate, Alexandria University'},
+  {src:'card_01.jpg', alt:'30-Hour OSHA Construction Safety and Health card, OSH Middle East'},
+  {src:'card_02.jpg', alt:'16-Hour Disaster Site Work card, OSH Middle East'},
+  {src:'card_03.jpg', alt:'30-Hour OSHA Construction Safety and Health card (yellow), OSH Middle East'},
+  {src:'card_04.jpg', alt:'Risk Assessor card, OSH Middle East'},
+  {src:'card_05.jpg', alt:'Scaffolding Supervisor card, OSH Middle East'},
+  {src:'card_06.jpg', alt:'Fire Protection Specialist card, OSH Middle East'},
+  {src:'card_07.jpg', alt:'Qualified Person in Lifting and Rigging card, OSH Middle East'},
+  {src:'card_08.jpg', alt:'30-Hour Construction Safety and Health card, OSHAcademy'},
+  {src:'card_09.jpg', alt:'30-Hour General Industry Safety and Health card, OSHAcademy'},
+  {src:'cert_04.jpg', alt:'Construction Safety and Health certificate, OSHAcademy'},
+  {src:'cert_05.jpg', alt:'30-Hour OSHA Construction Industry Safety and Health (29 CFR 1926), OSH Middle East'},
+  {src:'cert_06.jpg', alt:'30-Hour Construction Industry Safety and Health, EHS-Academy, 2022'},
+  {src:'cert_07.jpg', alt:'16-Hour Disaster Site Work, Arab Association for Health and Safety Experts'},
+  {src:'cert_08.jpg', alt:'16-Hour Confined Space Program, Arab Association for Health and Safety Experts'},
+  {src:'cert_09.jpg', alt:'30-Hour OSHA Construction Safety and Health, Arab Association for Health and Safety Experts'},
+  {src:'cert_10.jpg', alt:'16-Hour Risk Assessor, Arab Association for Health and Safety Experts'},
+  {src:'cert_11.jpg', alt:'30-Hour OSHA General Industry Safety and Health, Arab Association for Health and Safety Experts'},
+  {src:'cert_12.jpg', alt:'General Industry Safety and Health, OSHAcademy'},
+  {src:'cert_13.jpg', alt:'30-Hour General Industry Safety and Health, EHS-Academy, 2022'},
+  {src:'cert_14.jpg', alt:'16-Hour Confined Space Program, OSH Middle East'},
+  {src:'cert_15.jpg', alt:'16-Hour Risk Assessor, OSH Middle East'},
+  {src:'cert_16.jpg', alt:'16-Hour Disaster Site Work, OSH Middle East'},
+  {src:'cert_17.jpg', alt:'40-Hour Integrated Safety Management Systems, OSH Middle East'},
+  {src:'cert_18.jpg', alt:'16-Hour Qualified Person in Lifting and Rigging Operations, OSH Middle East'},
+  {src:'cert_19.jpg', alt:'16-Hour Certified Fire Protection Specialist, OSH Middle East'},
+  {src:'cert_20.jpg', alt:'30-Hour OSHA General Industry Safety and Health (29 CFR 1910), OSH Middle East'},
+  {src:'cert_21.jpg', alt:'16-Hour Scaffolding Supervisor, OSH Middle East'},
+  {src:'cert_22.jpg', alt:'16-Hour Scaffolding Supervisor, Arab Association for Health and Safety Experts'},
+  {src:'cert_23.jpg', alt:'40-Hour Integrated Safety Management Systems, Arab Association for Health and Safety Experts'},
+  {src:'cert_24.jpg', alt:'16-Hour Certified Fire Protection Specialist, Arab Association for Health and Safety Experts'},
+  {src:'cert_25.jpg', alt:'16-Hour Qualified Person in Lifting and Rigging Operations, Arab Association for Health and Safety Experts'}
+];
+const gallery = document.getElementById('gallery');
+ITEMS.forEach((it, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.setAttribute('aria-label', it.alt + ', full screen');
+  const img = document.createElement('img');
+  img.src = it.src; img.alt = it.alt; img.loading = 'lazy';
+  b.appendChild(img);
+  b.addEventListener('click', () => open(i));
+  gallery.appendChild(b);
+});
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+let cur = 0;
+function open(i){ cur = i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+function show(){ const it = ITEMS[cur]; lbImg.src = it.src; lbImg.alt = it.alt; lbCount.textContent = (cur+1) + ' of ' + ITEMS.length; }
+function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+function step(d){ cur = (cur + d + ITEMS.length) % ITEMS.length; show(); }
+document.getElementById('lbClose').addEventListener('click', close);
+document.getElementById('lbPrev').addEventListener('click', () => step(-1));
+document.getElementById('lbNext').addEventListener('click', () => step(1));
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+</script>
+</body>
+</html>
