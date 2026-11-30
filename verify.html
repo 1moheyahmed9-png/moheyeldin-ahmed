@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>التحقق الرسمي من الشهادات - مهي الدين أحمد</title>
+<meta name="description" content="أرقام كارنيهات أوشا الشرق الأوسط للتحقق الرسمي - Moheyeldin Ahmed Moheyeldin, OSH Middle East certificate verification.">
+<style>
+  :root { --ink:#f2f0ec; --muted:#a39d94; --line:#2c2925; --bg:#000000; --card:#100f0e; --navy:#12355b; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+  .wrap { max-width:760px; margin:0 auto; padding:44px 20px 64px; background:var(--card); min-height:100vh; box-shadow:0 0 0 1px var(--line); }
+  h1 { font-family:Georgia,'Times New Roman',serif; font-weight:600; font-size:1.7rem; letter-spacing:.2px; }
+  .sub { color:var(--muted); margin-top:6px; font-size:.98rem; }
+  .note { margin:24px 0 20px; font-size:1rem; line-height:1.8; }
+  .note b { color:#fff; }
+  .official { display:block; text-align:center; margin:0 0 28px; padding:14px 20px; background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:1.08rem; border-radius:8px; }
+  .official:hover { background:#0f2c4b; }
+  .official small { display:block; font-weight:400; font-size:.82rem; color:#c8d6e4; margin-top:3px; direction:ltr; }
+  .row { display:flex; align-items:center; gap:14px; background:#fff; border:1px solid #ddd; border-radius:8px; padding:12px 16px; margin-bottom:10px; }
+  .row .info { flex:1; min-width:0; }
+  .row .num { font-family:ui-monospace,Consolas,monospace; font-weight:700; color:var(--navy); font-size:1.05rem; direction:ltr; text-align:left; }
+  .row .title { color:#555; font-size:.85rem; direction:ltr; text-align:left; }
+  .copy { flex-shrink:0; border:1.5px solid var(--navy); background:#fff; color:var(--navy); font-weight:700; font-size:.9rem; padding:8px 16px; border-radius:7px; cursor:pointer; min-width:74px; }
+  .copy:hover { background:var(--navy); color:#fff; }
+  .copy.done { background:#1c7c3c; border-color:#1c7c3c; color:#fff; }
+  .back { display:inline-block; margin-top:26px; color:var(--muted); text-decoration:none; font-size:.92rem; }
+  .back:hover { color:var(--ink); text-decoration:underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>التحقق الرسمي من الشهادات</h1>
+  <p class="sub">مهي الدين أحمد مهي الدين محمد &middot; Moheyeldin Ahmed Moheyeldin Mohamed</p>
+
+  <p class="note">للتحقق الرسمي من أي كارنيه: <b>انسخ الرقم</b> من القايمة تحت، بعدين <b>افتح صفحة التحقق الرسمية</b> بتاعة أوشا الشرق الأوسط والصق الرقم في خانة البحث — هتظهر الشهادة الرسمية بالاسم.</p>
+
+  <a class="official" href="https://middleeastosha.com/meo/index.php" target="_blank" rel="noopener">
+    فتح صفحة التحقق الرسمية &#8599;
+    <small>middleeastosha.com &mdash; Certificate Lookup</small>
+  </a>
+
+  <div id="list"></div>
+
+  <a class="back" href="index.html">&#8592; العودة للصفحة الرئيسية</a>
+</div>
+<script>
+const CARDS = [
+  {num:'OSH2055-23180', title:'16-Hour Qualified Person in Lifting & Rigging Operations'},
+  {num:'OSH511-23235', title:'OSHA General Industry Safety & Health 30-Hour'},
+  {num:'DSW760-23175', title:'Disaster Site Work 16-Hour'},
+  {num:'RMA-23186', title:'Risk Assessor 16-Hour'},
+  {num:'OSH510-23251', title:'OSHA Construction Safety & Health 30-Hour'},
+  {num:'SF901-23191', title:'Certified Fire Protection Specialist (CFPS) 16-Hour'},
+  {num:'ST3085-23182', title:'Scaffolding Supervisor 16-Hour'}
+];
+const list = document.getElementById('list');
+CARDS.forEach(c => {
+  const row = document.createElement('div'); row.className = 'row';
+  const info = document.createElement('div'); info.className = 'info';
+  const num = document.createElement('div'); num.className = 'num'; num.textContent = c.num;
+  const title = document.createElement('div'); title.className = 'title'; title.textContent = c.title;
+  info.appendChild(num); info.appendChild(title);
+  const btn = document.createElement('button'); btn.className = 'copy'; btn.type = 'button'; btn.textContent = 'نسخ';
+  btn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(c.num); }
+    catch(e) {
+      const ta = document.createElement('textarea'); ta.value = c.num; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    btn.textContent = 'تم النسخ ✓'; btn.classList.add('done');
+    setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('done'); }, 1600);
+  });
+  row.appendChild(info); row.appendChild(btn);
+  list.appendChild(row);
+});
+</script>
+</body>
+</html>

@@ -30,15 +30,9 @@
   .cards .tile { aspect-ratio:8/5; }
   .tile img { width:100%; height:100%; object-fit:contain; }
   .tile:focus, .tile:hover { outline:2px solid var(--ink); outline-offset:1px; }
-  .verify-panel { grid-column:1 / -1; display:flex; gap:22px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:6px; padding:16px 20px; }
-  .verify-panel a.qrlink { flex-shrink:0; }
-  .verify-panel img { width:118px; height:118px; display:block; }
-  .verify-panel .vtext { direction:rtl; text-align:right; }
-  .verify-panel .vt { color:#12355b; font-weight:700; font-size:1.05rem; margin-bottom:6px; }
-  .verify-panel p { color:#444; font-size:.9rem; margin:0 0 10px; line-height:1.5; }
-  .verify-panel ul { list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:4px 20px; padding:0; margin:0; }
-  .verify-panel li { font-family:ui-monospace,Consolas,monospace; color:#12355b; font-size:.92rem; direction:ltr; text-align:left; }
-  @media (max-width:600px){ .verify-panel { flex-direction:column; text-align:center; } .verify-panel .vtext { text-align:center; } }
+  .tile.qr { flex-direction:column; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+  .tile.qr img { width:auto; height:68%; object-fit:contain; }
+  .tile.qr span { color:#12355b; font-weight:700; font-size:.9rem; }
   .closing { margin-top:44px; color:var(--muted); font-size:.95rem; }
   /* lightbox */
   .lb { position:fixed; inset:0; background:rgba(60,55,50,.88); display:none; align-items:center; justify-content:center; z-index:50; flex-direction:column; }
@@ -137,31 +131,18 @@ function render(el, list, offset) {
     b.addEventListener('click', () => open(offset + i));
     el.appendChild(b);
     if (it.src === 'card_06.jpg') {
-      const panel = document.createElement('div');
-      panel.className = 'verify-panel';
       const a = document.createElement('a');
-      a.className = 'qrlink';
-      a.href = 'https://middleeastosha.com/meo/index.php';
-      a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('aria-label', 'Official OSH Middle East certificate verification page');
+      a.className = 'tile qr';
+      a.href = 'verify.html';
+      a.setAttribute('aria-label', 'Official verification page for all OSH Middle East cards');
       const q = document.createElement('img');
-      q.src = 'qr_fire_verification.png';
-      q.alt = 'QR code for the official OSH Middle East certificate verification page';
+      q.src = 'qr_verification.png';
+      q.alt = 'QR code opening the certificate verification page';
       q.loading = 'lazy';
-      a.appendChild(q);
-      const tx = document.createElement('div');
-      tx.className = 'vtext'; tx.lang = 'ar';
-      const vt = document.createElement('div');
-      vt.className = 'vt'; vt.textContent = 'امسح للتحقق الرسمي';
-      const note = document.createElement('p');
-      note.textContent = 'امسح الكود لفتح صفحة التحقق الرسمية من أوشا الشرق الأوسط، ثم اكتب أي رقم من أرقام الكارنيهات التالية لعرض الشهادة:';
-      const ul = document.createElement('ul');
-      ['OSH2055-23180','OSH511-23235','DSW760-23175','RMA-23186','OSH510-23251','SF901-23191','ST3085-23182'].forEach(n => {
-        const li = document.createElement('li'); li.textContent = n; ul.appendChild(li);
-      });
-      tx.appendChild(vt); tx.appendChild(note); tx.appendChild(ul);
-      panel.appendChild(a); panel.appendChild(tx);
-      el.appendChild(panel);
+      const c = document.createElement('span');
+      c.dir = 'rtl'; c.lang = 'ar'; c.textContent = 'امسح للتحقق الرسمي';
+      a.appendChild(q); a.appendChild(c);
+      el.appendChild(a);
     }
   });
 }
