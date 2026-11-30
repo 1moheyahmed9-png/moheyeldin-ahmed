@@ -11,7 +11,7 @@
   body { background:var(--bg); color:var(--ink); font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; line-height:1.55; }
   .wrap { max-width:980px; margin:0 auto; padding:48px 20px 64px; background:var(--card); min-height:100vh; box-shadow:0 0 0 1px var(--line); }
   .head { display:flex; gap:22px; align-items:flex-start; }
-  .photo { width:120px; height:150px; flex-shrink:0; border:2px dashed #4a453d; border-radius:8px; background:#181614; color:#7d7870; display:flex; align-items:center; justify-content:center; font-size:.85rem; }
+  .photo { width:140px; height:175px; flex-shrink:0; border:1px solid #4a453d; border-radius:8px; object-fit:cover; display:block; }
   h1 { font-family:Georgia,'Times New Roman',serif; font-weight:600; font-size:2.1rem; letter-spacing:.2px; }
   .role { color:var(--muted); margin-top:6px; font-size:1.02rem; }
   .intro { margin:26px 0 8px; max-width:640px; }
@@ -44,13 +44,13 @@
   .lb .nav { position:absolute; top:50%; transform:translateY(-50%); background:none; border:none; color:#fff; font-size:2.6rem; cursor:pointer; padding:16px; line-height:1; }
   .lb .prev { left:6px; } .lb .next { right:6px; }
   .lb .close { position:absolute; top:14px; right:20px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer; line-height:1; }
-  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .grid.certs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));} .grid.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));} .photo{width:96px;height:120px;} }
+  @media (max-width:600px){ h1{font-size:1.6rem;} .facts{grid-template-columns:110px 1fr;} .grid.certs{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));} .grid.cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));} .photo{width:100px;height:125px;} }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="head">
-    <div class="photo">Photo</div>
+    <img class="photo" src="portrait.jpg" alt="Moheyeldin Ahmed, HSE Supervisor">
     <div>
   <h1>Moheyeldin Ahmed Moheyeldin</h1>
   <div class="role">HSE Supervisor, Alexandria, Egypt</div>
