@@ -30,6 +30,9 @@
   .cards .tile { aspect-ratio:8/5; }
   .tile img { width:100%; height:100%; object-fit:contain; }
   .tile:focus, .tile:hover { outline:2px solid var(--ink); outline-offset:1px; }
+  .tile.qr { flex-direction:column; align-items:center; justify-content:center; gap:6px; text-decoration:none; }
+  .tile.qr img { width:auto; height:68%; object-fit:contain; }
+  .tile.qr span { color:#12355b; font-weight:700; font-size:.9rem; }
   .closing { margin-top:44px; color:var(--muted); font-size:.95rem; }
   /* lightbox */
   .lb { position:fixed; inset:0; background:rgba(60,55,50,.88); display:none; align-items:center; justify-content:center; z-index:50; flex-direction:column; }
@@ -127,6 +130,21 @@ function render(el, list, offset) {
     b.appendChild(img);
     b.addEventListener('click', () => open(offset + i));
     el.appendChild(b);
+    if (it.src === 'card_06.jpg') {
+      const a = document.createElement('a');
+      a.className = 'tile qr';
+      a.href = 'https://middleeastosha.com/meo/index.php';
+      a.target = '_blank'; a.rel = 'noopener';
+      a.setAttribute('aria-label', 'Official verification page for the Fire Protection card SF901-23191');
+      const q = document.createElement('img');
+      q.src = 'qr_fire_verification.png';
+      q.alt = 'QR code for the official OSH Middle East certificate verification page';
+      q.loading = 'lazy';
+      const c = document.createElement('span');
+      c.dir = 'rtl'; c.lang = 'ar'; c.textContent = 'امسح للتحقق الرسمي';
+      a.appendChild(q); a.appendChild(c);
+      el.appendChild(a);
+    }
   });
 }
 render(document.getElementById('certGrid'), CERTS, 0);
