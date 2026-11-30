@@ -51,6 +51,22 @@
   </a>
   <div class="list" id="oshaList"></div>
 
+  <h2>شهادات أوشا الشرق الأوسط (OSH Middle East)</h2>
+  <p class="note">أرقام الشهادات الكبيرة (مش الكارنيهات): <b>انسخ الرقم</b>، افتح <b>صفحة التحقق الرسمية</b> والصق الرقم — هتظهر الشهادة باسمك. كل الأرقام دي جربتها واتأكدت إنها صح.</p>
+  <a class="official" href="https://middleeastosha.com/meo/index.php" target="_blank" rel="noopener">
+    فتح صفحة التحقق الرسمية &#8599;
+    <small>middleeastosha.com &mdash; Certificate Lookup</small>
+  </a>
+  <div class="list" id="meoCertList"></div>
+
+  <h2>شهادات الجمعية العربية للخبراء ومحترفي السلامة (مرجع فقط)</h2>
+  <p class="note">نفس أرقام شهادات أوشا الشرق الأوسط مطبوعة على نسخة الجمعية العربية. مفيش صفحة تحقق أونلاين مستقلة ليها، فالأرقام هنا <b>للمرجع فقط</b>.</p>
+  <div class="list" id="aaList"></div>
+
+  <h2>شهادات أخرى (مرجع فقط)</h2>
+  <p class="note">شهادات مفيهاش رقم تحقق أونلاين. شهادتا EHS-Academy مطبوع عليهما رقم اعتماد المدرب (ATP) فقط، والتحقق منهما بيتم بأكواد OSHAcademy اللي فوق.</p>
+  <div class="list" id="otherList"></div>
+
   <a class="back" href="index.html">&#8592; العودة للصفحة الرئيسية</a>
 </div>
 <script>
@@ -62,6 +78,34 @@ const MEO = [
   {num:'OSH510-23251', title:'OSHA Construction Safety & Health 30-Hour'},
   {num:'SF901-23191', title:'Certified Fire Protection Specialist (CFPS) 16-Hour'},
   {num:'ST3085-23182', title:'Scaffolding Supervisor 16-Hour'}
+];
+const MEOCERT = [
+  {num:'CSH-23170', title:'196-Hour Certified Safety and Health Professional and Risk Management Program'},
+  {num:'ISMS-23170', title:'40-Hour Integrated Safety Management Systems (SMS)'},
+  {num:'OSH510-23251', title:'30-Hour OSHA Construction Industry Safety & Health (29 CFR 1926)'},
+  {num:'OSH511-23235', title:'30-Hour OSHA General Industry Safety & Health (29 CFR 1910)'},
+  {num:'OSH2264-23194', title:'16-Hour Confined Space Program'},
+  {num:'SF901-23191', title:'16-Hour Certified Fire Protection Specialist (CFPS)'},
+  {num:'ST3085-23182', title:'16-Hour Scaffolding Supervisor'},
+  {num:'RMA-23186', title:'16-Hour Risk Assessor'},
+  {num:'OSH2055-23180', title:'16-Hour Qualified Person in Lifting & Rigging Operations'},
+  {num:'DSW760-23175', title:'16-Hour Disaster Site Work'}
+];
+const AA = [
+  {num:'ISMS-23170', title:'40-Hour Integrated Safety Management Systems (SMS)'},
+  {num:'OSH510-23251', title:'30-Hour OSHA Construction Safety & Health'},
+  {num:'OSH511-23235', title:'30-Hour OSHA General Industry Safety & Health'},
+  {num:'OSH2264-23194', title:'16-Hour Confined Space Program'},
+  {num:'SF901-23191', title:'16-Hour Certified Fire Protection Specialist (CFPS)'},
+  {num:'ST3085-23182', title:'16-Hour Scaffolding Supervisor'},
+  {num:'RMA-23186', title:'16-Hour Risk Assessor'},
+  {num:'OSH2055-23180', title:'16-Hour Qualified Person in Lifting & Rigging Operations'},
+  {num:'DSW760-23175', title:'16-Hour Disaster Site Work'}
+];
+const OTHER = [
+  {num:'20100122W', title:'EHS-Academy: 30-Hour Construction Industry Safety and Health (2022), trainer ATP #'},
+  {num:'20100122WS', title:'EHS-Academy: 30-Hour General Industry Safety and Health (2022), trainer ATP #'},
+  {num:'01142400', title:'Alexandria University, Faculty of Arts: Bachelor of Arts graduation certificate No.'}
 ];
 const OSHA = [
   {num:'180137-100-353-2a15b', title:'30-Hour Construction Safety and Health — OSHAcademy (EHS Academy ATP)'},
@@ -89,6 +133,9 @@ function build(el, items) {
   });
 }
 build(document.getElementById('meoList'), MEO);
+build(document.getElementById('meoCertList'), MEOCERT);
+build(document.getElementById('aaList'), AA);
+build(document.getElementById('otherList'), OTHER);
 build(document.getElementById('oshaList'), OSHA);
 </script>
 </body>
