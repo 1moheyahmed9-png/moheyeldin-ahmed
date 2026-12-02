@@ -36,6 +36,9 @@
   .tile img { width:100%; height:100%; object-fit:contain; }
   .tile:focus, .tile:hover { outline:2px solid var(--ink); outline-offset:1px; }
   .closing { margin-top:44px; color:var(--muted); font-size:.95rem; }
+  .photobtn { padding:0; border:none; background:none; cursor:pointer; flex-shrink:0; border-radius:8px; }
+  .photobtn:focus, .photobtn:hover { outline:2px solid var(--ink); outline-offset:2px; }
+  .lb.single .nav, .lb.single .count { display:none; }
   /* lightbox */
   .lb { position:fixed; inset:0; background:rgba(60,55,50,.88); display:none; align-items:center; justify-content:center; z-index:50; flex-direction:column; }
   .lb.open { display:flex; }
@@ -50,7 +53,7 @@
 <body>
 <div class="wrap">
   <div class="head">
-    <img class="photo" src="portrait.jpg" alt="Moheyeldin Ahmed, HSE Supervisor">
+    <button class="photobtn" id="photoBtn" type="button" aria-label="Moheyeldin Ahmed, view photo full size"><img class="photo" src="portrait.jpg" alt="Moheyeldin Ahmed, HSE Supervisor"></button>
     <div>
   <h1>Moheyeldin Ahmed Moheyeldin</h1>
   <div class="role">HSE Supervisor, Alexandria, Egypt</div>
@@ -143,7 +146,12 @@ render(document.getElementById('certGrid'), CERTS, 0);
 render(document.getElementById('cardGrid'), CARDS, CERTS.length);
 const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
 let cur = 0;
-function open(i){ cur = i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+function open(i){ lb.classList.remove('single'); cur = i; show(); lb.classList.add('open'); document.body.style.overflow='hidden'; }
+const PHOTO = {src:'portrait-full.jpg', alt:'Moheyeldin Ahmed, HSE Supervisor'};
+document.getElementById('photoBtn').addEventListener('click', () => {
+  lb.classList.add('single'); lbImg.src = PHOTO.src; lbImg.alt = PHOTO.alt; lbCount.textContent = '';
+  lb.classList.add('open'); document.body.style.overflow='hidden';
+});
 function show(){ const it = ITEMS[cur]; lbImg.src = it.src; lbImg.alt = it.alt; lbCount.textContent = (cur+1) + ' of ' + ITEMS.length; }
 function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
 function step(d){ cur = (cur + d + ITEMS.length) % ITEMS.length; show(); }
@@ -154,6 +162,7 @@ lb.addEventListener('click', e => { if (e.target === lb) close(); });
 document.addEventListener('keydown', e => {
   if (!lb.classList.contains('open')) return;
   if (e.key === 'Escape') close();
+  if (lb.classList.contains('single')) return;
   if (e.key === 'ArrowLeft') step(-1);
   if (e.key === 'ArrowRight') step(1);
 });
